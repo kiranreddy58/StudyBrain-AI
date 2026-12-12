@@ -98,7 +98,7 @@ export default function App() {
       const user = getCurrentUser();
       const token = getToken();
       if (!user || !token) {
-        openAuth('login');
+        openAuth('register');
         return;
       }
     }

@@ -13,8 +13,7 @@ import {
   CheckCircle2, 
   ShieldCheck, 
   BookOpen, 
-  Brain,
-  Zap
+  Brain
 } from 'lucide-react';
 import { setCurrentUser } from '../utils/api';
 
@@ -126,52 +125,6 @@ export default function AuthView({ initialMode = 'login', onAuthSuccess, onBackT
       setTimeout(() => {
         if (onAuthSuccess) onAuthSuccess(data.user);
       }, 500);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemoAccount = async () => {
-    resetMessages();
-    setLoading(true);
-    const rand = Math.floor(1000 + Math.random() * 9000);
-    const demoEmail = `scholar_${rand}@studybrain.ai`;
-    const demoUser = `scholar_${rand}`;
-    const demoPass = 'StudyBrainPass2026!';
-
-    try {
-      let res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: demoEmail,
-          username: demoUser,
-          password: demoPass,
-          display_name: `Scholar #${rand}`
-        }),
-      });
-      let data = await res.json();
-
-      if (!res.ok) {
-        res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ identifier: demoEmail, password: demoPass }),
-        });
-        data = await res.json();
-      }
-
-      if (data.token) {
-        setSuccess(`Logged in as Scholar #${rand}!`);
-        setCurrentUser(data.user, data.token);
-        setTimeout(() => {
-          if (onAuthSuccess) onAuthSuccess(data.user);
-        }, 500);
-      } else {
-        throw new Error('Failed to start demo session');
-      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -381,21 +334,6 @@ export default function AuthView({ initialMode = 'login', onAuthSuccess, onBackT
               </button>
             </form>
           )}
-
-          {/* Quick Demo Section */}
-          <div className="auth-card-divider">
-            <span>or instant test</span>
-          </div>
-
-          <button 
-            type="button" 
-            className="auth-demo-action-btn"
-            onClick={handleDemoAccount}
-            disabled={loading}
-          >
-            <Zap size={16} color="#22d3ee" />
-            <span>Launch 1-Click Instant Demo Scholar Account</span>
-          </button>
 
           {/* Bottom Switch Link */}
           <div className="auth-card-switch">
