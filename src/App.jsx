@@ -26,9 +26,7 @@ import { getCurrentUser, getToken } from './utils/api';
 const TOTAL_FRAMES = 192;
 
 export default function App() {
-  const initialUser = getCurrentUser();
-  const initialToken = getToken();
-  const [mode, setMode] = useState(initialUser && initialToken ? 'study' : 'auth'); 
+  const [mode, setMode] = useState('home'); 
   const [currentView, setCurrentView] = useState('dashboard');
   const [openWindows, setOpenWindows] = useState([]); 
   const [userName, setUserName] = useState('Student');
