@@ -268,7 +268,7 @@ export default function Shell({
                 <div className="user-avatar">{initial}</div>
                 <div className="user-profile-text">
                   <span className="user-name">{displayName}</span>
-                  <span className="user-role">{currentUser ? 'Online' : 'Guest'}</span>
+                  <span className="user-role">{currentUser ? 'Online' : 'Signed Out'}</span>
                 </div>
                 <ChevronDown size={14} className="user-chevron" />
               </button>
@@ -279,7 +279,7 @@ export default function Shell({
                     <div className="dropdown-avatar">{initial}</div>
                     <div className="dropdown-meta">
                       <strong>{displayName}</strong>
-                      <small>{currentUser?.email || 'Guest Mode (Data Stored Locally)'}</small>
+                      <small>{currentUser?.email || 'Personal Study Vault'}</small>
                     </div>
                   </div>
 

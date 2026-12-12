@@ -148,6 +148,20 @@ export default function App() {
   }
 
   if (mode === 'study') {
+    const activeUser = getCurrentUser();
+    const activeToken = getToken();
+    if (!activeUser || !activeToken) {
+      return (
+        <AuthView 
+          initialMode="login"
+          onAuthSuccess={() => {
+            updateUserInfo();
+            enterStudyMode(true);
+          }}
+          onBackToHome={navigateHome}
+        />
+      );
+    }
     return (
       <Shell 
         currentView={currentView} 
